@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffdae9">
+<title>Send me a message</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #ffdae9;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.logo {
+  font-size: 65px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 27px;
+  color: #222;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: #66535d;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 22px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 9px;
+  color: #333;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #f18bb7;
+}
+
+textarea {
+  height: 120px;
+  resize: vertical;
+}
+
+.notice {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 18px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #ff9fc5;
+  color: #222;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+#result {
+  text-align: center;
+  margin-top: 18px;
+  color: #333;
+}
+</style>
+</head>
+
+<body>
+<main class="container">
+
+  <div class="logo">💌</div>
+
+  <h1>Send me a message!</h1>
+  <p class="subtitle">Say what's on your mind...</p>
+
+  <form class="card" id="messageForm">
+
+    <label for="firstName">Your first name</label>
+    <input
+      type="text"
+      id="firstName"
+      placeholder="Enter your first name..."
+      maxlength="40"
+      required
+    >
+
+    <label for="message">Your message</label>
+    <textarea
+      id="message"
+      placeholder="Write something..."
+      maxlength="1000"
+      required
+    ></textarea>
+
+    <p class="notice">
+      Your first name will be visible to the recipient
+      along with your message.
+    </p>
+
+    <button type="submit">Send!</button>
+
+    <p id="result"></p>
+  </form>
+</main>
+
+<script>
+document.getElementById("messageForm")
+.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  document.getElementById("result").textContent =
+    "Interface prête ! La réception sera activée prochainement.";
+});
+</script>
+
+</body>
+</html>
